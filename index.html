@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna K Jacob &middot; Agra &middot; On learning to lead</title>
+<meta name="description" content="A district lead application, read as one continuous argument about trust, ownership and the growth of people.">
+<meta name="theme-color" content="#EDE9DE">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   Garamond throughout. Maroon headings. Ruled borders.
+   Palette from the material world of district administration:
+   manila file paper, maroon record-bundle ribbon, registrar
+   blue-black ink, departmental olive.
+   ============================================================ */
+:root{
+  --paper:      #EDE9DE;
+  --paper-deep: #E4DFD1;
+  --chalk:      #F7F4EB;
+  --ink:        #22201C;
+  --ink-soft:   #55514A;
+  --maroon:     #6E2933;
+  --maroon-lt:  #8A3A44;
+  --indigo:     #24405C;
+  --olive:      #6F7566;
+  --rule:       rgba(34,32,28,.22);
+  --rule-soft:  rgba(34,32,28,.10);
+
+  --serif: "EB Garamond", Garamond, "Adobe Garamond Pro", "Palatino Linotype", Georgia, serif;
+
+  --measure: 36rem;
+  --gut: clamp(1.25rem, 5vw, 3rem);
+
+  --step--2: clamp(.68rem, .66rem + .1vw, .74rem);
+  --step--1: clamp(.8rem, .78rem + .12vw, .88rem);
+  --step-0:  clamp(1.14rem, 1.06rem + .34vw, 1.34rem);
+  --step-1:  clamp(1.4rem, 1.24rem + .7vw, 1.85rem);
+  --step-2:  clamp(1.85rem, 1.5rem + 1.6vw, 2.9rem);
+  --step-3:  clamp(2.4rem, 1.7rem + 3.1vw, 4.3rem);
+  --step-4:  clamp(3rem, 1.9rem + 5vw, 6rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:var(--step-0);
+  line-height:1.68;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+
+/* faint register ruling on the paper */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.4;
+  background-image:
+    radial-gradient(rgba(34,32,28,.05) .5px, transparent .5px),
+    repeating-linear-gradient(180deg, rgba(34,32,28,.028) 0 1px, transparent 1px 34px);
+  background-size:3px 3px, 100% 34px;
+}
+::selection{background:rgba(110,41,51,.16)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:3px;border-radius:2px}
+
+/* ============================================================
+   FIXED FURNITURE
+   ============================================================ */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:70}
+.progress > i{display:block;height:100%;width:0%;background:var(--maroon)}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:65;
+  background:rgba(237,233,222,.93);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule-soft);
+  transform:translateY(-101%);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.topbar.on{transform:none}
+.topbar-in{
+  max-width:64rem;margin-inline:auto;padding:.62rem var(--gut);
+  display:flex;align-items:baseline;gap:.85rem;
+  font-size:var(--step--1);letter-spacing:.06em;
+}
+.tb-num{
+  font-variant:small-caps;font-weight:600;letter-spacing:.12em;
+  color:var(--maroon);min-width:2.6rem;
+}
+.tb-name{color:var(--ink);flex:1;font-style:italic}
+.tb-count{color:var(--olive);letter-spacing:.16em;font-size:var(--step--2)}
+
+.rail{
+  position:fixed;z-index:60;right:clamp(.9rem,2.2vw,2rem);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.8rem;align-items:flex-end;
+  font-size:var(--step--2);letter-spacing:.14em;font-variant:small-caps;
+}
+.rail a{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink-soft);opacity:.4;transition:opacity .4s,color .4s}
+.rail a span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.rail a i{display:block;width:15px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.rail a:hover,.rail a:focus-visible{opacity:1;color:var(--maroon)}
+.rail a:hover span,.rail a:focus-visible span{max-width:15rem;opacity:1}
+.rail a.is-current{opacity:1;color:var(--maroon)}
+.rail a.is-current i{width:30px;background:var(--maroon)}
+.rail a.is-current span{max-width:15rem;opacity:1}
+@media (max-width:960px){.rail{display:none}}
+
+.spine{position:fixed;z-index:2;pointer-events:none;left:max(1.6rem,calc(50% - 18rem - 4.2rem));top:0;bottom:0;width:1px;background:var(--rule-soft)}
+.spine > i{position:absolute;top:0;left:0;width:100%;height:0%;background:linear-gradient(180deg,rgba(110,41,51,0),var(--maroon) 14%,var(--indigo) 86%,var(--indigo))}
+@media (max-width:960px){.spine{display:none}}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{width:100%;max-width:var(--measure);margin-inline:auto;padding-inline:var(--gut)}
+section{position:relative;z-index:3}
+.chapter{padding-block:clamp(1.8rem,4.5vh,3rem);position:relative;overflow:hidden}
+
+h1,h2,h3{font-weight:500;letter-spacing:0;line-height:1.1;margin:0;color:var(--maroon)}
+h2{font-size:var(--step-2);text-wrap:balance}
+p{margin:0 0 1.15em;text-wrap:pretty}
+.lede{font-size:var(--step-1);line-height:1.45;color:var(--ink);font-style:italic}
+
+.eyebrow{
+  font-size:var(--step--1);font-variant:small-caps;letter-spacing:.22em;
+  color:var(--olive);margin:0 0 .9rem;
+}
+
+/* ghost numeral behind each chapter opening */
+.ghost{
+  position:absolute;top:-1.5rem;left:50%;
+  transform:translateX(-50%);
+  font-size:clamp(9rem,26vw,20rem);line-height:1;font-weight:500;
+  color:var(--maroon);opacity:.045;pointer-events:none;user-select:none;
+  z-index:0;white-space:nowrap;
+}
+
+/* ============================================================
+   OPENING
+   ============================================================ */
+.opening{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(4rem,10vh,7rem)}
+.opening h1{font-size:var(--step-4);font-weight:400;line-height:1.02;margin-bottom:1.6rem;color:var(--maroon)}
+.thesis{font-size:var(--step-1);line-height:1.4;font-style:italic;color:var(--indigo);max-width:31rem;margin:0 0 2rem}
+.who{
+  font-size:var(--step--1);font-variant:small-caps;letter-spacing:.16em;color:var(--ink-soft);
+  display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:baseline;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-soft);
+  padding-block:.75rem;
+}
+.who b{font-weight:600;color:var(--ink)}
+.scroll-cue{font-size:var(--step--2);font-variant:small-caps;letter-spacing:.22em;color:var(--olive);display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.scroll-cue i{display:block;width:34px;height:1px;background:var(--olive);transform-origin:left;animation:draw 2.8s ease-in-out infinite}
+@keyframes draw{0%,100%{transform:scaleX(.25);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+
+/* ============================================================
+   CONTENTS  (structure, made explicit)
+   ============================================================ */
+.contents{padding-block:clamp(2.5rem,7vh,4.5rem)}
+.toc{border-top:1px solid var(--rule);margin:1.4rem 0 0}
+.toc a{
+  display:grid;grid-template-columns:2.6rem 1fr auto;gap:.5rem 1rem;align-items:baseline;
+  padding:.72rem .2rem;border-bottom:1px solid var(--rule-soft);
+  text-decoration:none;transition:background .3s,padding .3s;
+}
+.toc a:hover,.toc a:focus-visible{background:rgba(110,41,51,.045);padding-inline:.6rem .2rem}
+.toc .n{font-variant:small-caps;letter-spacing:.12em;color:var(--maroon);font-size:var(--step--1)}
+.toc .t{color:var(--ink);font-size:var(--step-0)}
+.toc .q{color:var(--olive);font-size:var(--step--2);font-variant:small-caps;letter-spacing:.14em;white-space:nowrap}
+@media (max-width:520px){
+  .toc a{grid-template-columns:2.2rem 1fr;}
+  .toc .q{grid-column:2;}
+}
+
+/* ============================================================
+   QUESTION BLOCK  (ruled, so the source question is always clear)
+   ============================================================ */
+.qblock{
+  position:relative;margin:1.4rem 0 1.8rem;padding:1.15rem 1.25rem;
+  border:1px solid var(--rule);background:var(--chalk);
+}
+.qblock::after{
+  content:"";position:absolute;inset:4px;border:1px solid var(--rule-soft);pointer-events:none;
+}
+.qblock .qlabel{
+  font-size:var(--step--2);font-variant:small-caps;letter-spacing:.2em;
+  color:var(--maroon);margin:0 0 .4rem;
+}
+.qblock .qtext{margin:0;font-size:var(--step-0);line-height:1.5;color:var(--indigo);font-style:italic}
+.qblock .qscen{
+  display:block;font-style:normal;font-variant:small-caps;letter-spacing:.16em;
+  font-size:var(--step--2);color:var(--olive);margin-bottom:.3rem;
+}
+
+/* ============================================================
+   PULL QUOTE
+   ============================================================ */
+.pull{margin:1.8rem 0;padding-top:1.1rem;border-top:2px solid var(--maroon)}
+.pull p{font-size:var(--step-2);line-height:1.22;color:var(--maroon);margin:0;font-weight:400}
+.pull cite{display:block;font-style:normal;font-size:var(--step--2);font-variant:small-caps;letter-spacing:.18em;color:var(--olive);margin-top:.85rem}
+
+/* ============================================================
+   REFLECTION
+   ============================================================ */
+.reflect{background:var(--chalk);border:1px solid var(--rule-soft);border-left:2px solid var(--maroon);padding:1.1rem 1.25rem;margin:1.7rem 0}
+.reflect dl{margin:0;display:grid;gap:1rem}
+.reflect dt{font-size:var(--step--2);font-variant:small-caps;letter-spacing:.18em;color:var(--olive);margin-bottom:.15rem}
+.reflect dd{margin:0;font-size:var(--step-0);line-height:1.55;color:var(--ink)}
+
+/* ============================================================
+   BELIEF  (underline draws in)
+   ============================================================ */
+.belief{margin:1.7rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:.9rem}
+.belief span{font-size:var(--step--2);font-variant:small-caps;letter-spacing:.2em;color:var(--olive);white-space:nowrap;padding-top:.3em}
+.belief strong{position:relative;font-weight:500;font-size:var(--step-1);color:var(--maroon);line-height:1.25}
+.belief strong::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.16em;height:1px;background:var(--maroon-lt);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s;
+}
+.belief.is-in strong::after{transform:scaleX(1)}
+
+/* ============================================================
+   SOURCE DISCLOSURE
+   ============================================================ */
+.source{margin-top:1.5rem;border-top:1px solid var(--rule-soft)}
+.source summary{
+  list-style:none;cursor:pointer;padding:.7rem 0;
+  font-size:var(--step--1);font-variant:small-caps;letter-spacing:.16em;color:var(--olive);
+  display:flex;align-items:center;gap:.6rem;transition:color .3s;
+}
+.source summary::-webkit-details-marker{display:none}
+.source summary::before{content:"";width:14px;height:1px;background:currentColor;flex:none;transition:width .35s}
+.source summary:hover{color:var(--maroon)}
+.source summary:hover::before{width:26px}
+.source[open] summary{color:var(--maroon)}
+.source .verbatim{padding:.2rem 0 1rem;font-size:.96em;line-height:1.7;color:var(--ink-soft)}
+.source .verbatim p:last-child{margin-bottom:0}
+
+/* ============================================================
+   PINNED MOMENT
+   ============================================================ */
+.pinned{position:relative;height:260vh}
+.pinned .stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pinned .line{
+  font-size:var(--step-3);line-height:1.1;font-weight:400;color:var(--maroon);max-width:24ch;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);
+  position:absolute;left:var(--gut);right:var(--gut);margin-inline:auto;max-inline-size:var(--measure);
+}
+.pinned .line.is-on{opacity:1;transform:none}
+.pinned .line em{font-style:italic;color:var(--indigo)}
+.pinned .tick{position:absolute;bottom:11vh;left:0;right:0;display:flex;gap:.5rem;justify-content:center}
+.pinned .tick b{display:block;width:22px;height:1px;background:var(--rule);transition:background .5s}
+.pinned .tick b.on{background:var(--maroon)}
+
+/* ============================================================
+   DIVIDERS + CONVERGENCE DIAGRAM
+   ============================================================ */
+.divider{padding-block:clamp(.9rem,2.2vh,1.6rem);padding-inline:var(--gut);display:flex;justify-content:center}
+.divider svg{width:100%;max-width:46rem;height:auto;overflow:visible}
+.flow path{
+  fill:none;stroke:var(--olive);stroke-width:1;opacity:.6;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  transition:stroke-dashoffset 1.5s cubic-bezier(.22,.85,.25,1);
+}
+.flow.is-in path{stroke-dashoffset:0}
+.flow path.trunk{stroke:var(--maroon);opacity:.8}
+.flow circle{fill:var(--maroon);opacity:0;transition:opacity .6s ease .9s}
+.flow.is-in circle{opacity:.55}
+
+.converge{padding-block:clamp(2rem,6vh,4rem);text-align:center}
+.converge svg{width:100%;max-width:52rem;margin-inline:auto;height:auto;overflow:visible}
+.converge p{font-size:var(--step--1);font-variant:small-caps;letter-spacing:.2em;color:var(--olive);margin:.9rem 0 0}
+
+/* ============================================================
+   THREAD
+   ============================================================ */
+.thread{background:var(--indigo);color:var(--paper);padding-block:clamp(3rem,8vh,5.5rem);position:relative;z-index:3}
+.thread .eyebrow{color:rgba(237,233,222,.6)}
+.thread h2{color:var(--paper)}
+.thread ol{list-style:none;margin:1.6rem 0 0;padding:0;counter-reset:t}
+.thread li{
+  counter-increment:t;border-top:1px solid rgba(237,233,222,.2);padding:.78rem 0;
+  display:flex;align-items:baseline;gap:1.1rem;font-size:var(--step-1);
+  opacity:0;transform:translateX(-12px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.thread li.is-in{opacity:1;transform:none}
+.thread li::before{content:counter(t,upper-roman);font-size:var(--step--2);font-variant:small-caps;letter-spacing:.18em;color:rgba(237,233,222,.55);min-width:2.1rem;flex:none}
+.thread .after{margin-top:1.7rem;color:rgba(237,233,222,.78);max-width:33rem;font-style:italic}
+
+/* ============================================================
+   CODA
+   ============================================================ */
+.coda{padding-block:clamp(3rem,9vh,6rem);min-height:80svh;display:flex;flex-direction:column;justify-content:center}
+.coda h2{font-size:var(--step-3);font-weight:400}
+.coda .last{font-size:var(--step-1);line-height:1.4;color:var(--maroon);border-top:2px solid var(--maroon);padding-top:1.1rem;margin-top:1.7rem;font-style:italic}
+.colophon{border-top:1px solid var(--rule);margin-top:2.4rem;padding-top:1rem;font-size:var(--step--2);letter-spacing:.06em;color:var(--olive);line-height:1.8}
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}
+.rv-d2{transition-delay:.16s}
+
+.w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.is-in .w{opacity:1;transform:none}
+
+.par{will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv,.thread li,.pinned .line,.w{opacity:1!important;transform:none!important}
+  .flow path{stroke-dashoffset:0!important}
+  .flow circle{opacity:.55!important}
+  .belief strong::after{transform:scaleX(1)!important}
+  .pinned{height:auto}
+  .pinned .stage{position:static;height:auto;display:grid;gap:1.8rem;padding-block:2.5rem}
+  .pinned .line{position:static;margin:0}
+  .pinned .tick{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="spine" aria-hidden="true"><i></i></div>
+
+<div class="topbar" aria-hidden="true">
+  <div class="topbar-in">
+    <span class="tb-num">&mdash;</span>
+    <span class="tb-name">On learning to lead</span>
+    <span class="tb-count">00 / 08</span>
+  </div>
+</div>
+
+<nav class="rail" aria-label="Chapters">
+  <a href="#c1"><span>I &middot; Before implementation, trust</span><i></i></a>
+  <a href="#c2"><span>II &middot; The same feedback, twice</span><i></i></a>
+  <a href="#c3"><span>III &middot; From answers to questions</span><i></i></a>
+  <a href="#c4"><span>IV &middot; Understanding before judgement</span><i></i></a>
+  <a href="#c5"><span>V &middot; Alignment is not agreement</span><i></i></a>
+  <a href="#c6"><span>VI &middot; The question in the review room</span><i></i></a>
+  <a href="#c7"><span>VII &middot; What a team can endure</span><i></i></a>
+  <a href="#c8"><span>VIII &middot; The first hundred days</span><i></i></a>
+  <a href="#thread"><span>The thread</span><i></i></a>
+  <a href="#coda"><span>Still learning</span><i></i></a>
+</nav>
+
+<main>
+
+<!-- ========================= OPENING ========================= -->
+<header class="opening">
+  <div class="wrap">
+    <p class="eyebrow rv">District Lead application &middot; Agra</p>
+    <h1 class="rv rv-d1" data-words>The work of stepping back.</h1>
+    <p class="thesis rv rv-d2">&ldquo;The role of a District Lead is not to drive change alone, but to create the conditions for others to lead it.&rdquo;</p>
+    <div class="who rv rv-d2">
+      <b>Anna K Jacob</b><span>Agra</span><span>Central Square Foundation</span>
+    </div>
+  </div>
+  <div class="wrap"><p class="scroll-cue" aria-hidden="true"><i></i> Scroll slowly</p></div>
+</header>
+
+<!-- ========================= CONTENTS ========================= -->
+<section class="contents" aria-label="Contents">
+  <div class="wrap">
+    <p class="eyebrow rv">Contents</p>
+    <p class="rv rv-d1">Eight questions were asked. I have read my own answers back and arranged them in the order I seem to have learnt them, rather than the order they were put to me. Each chapter carries its source question in full, and my complete response as submitted.</p>
+    <nav class="toc rv rv-d2">
+      <a href="#c1"><span class="n">I</span><span class="t">Before implementation, trust</span><span class="q">Question 1</span></a>
+      <a href="#c2"><span class="n">II</span><span class="t">The same feedback, twice</span><span class="q">Question 4</span></a>
+      <a href="#c3"><span class="n">III</span><span class="t">From answers to questions</span><span class="q">Question 3</span></a>
+      <a href="#c4"><span class="n">IV</span><span class="t">Understanding before judgement</span><span class="q">Scenario 1</span></a>
+      <a href="#c5"><span class="n">V</span><span class="t">Alignment is not agreement</span><span class="q">Scenario 2</span></a>
+      <a href="#c6"><span class="n">VI</span><span class="t">The question in the review room</span><span class="q">Scenario 3</span></a>
+      <a href="#c7"><span class="n">VII</span><span class="t">What a team can endure</span><span class="q">Scenario 4</span></a>
+      <a href="#c8"><span class="n">VIII</span><span class="t">The first hundred days</span><span class="q">Question 2</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="divider" data-lines="1" aria-hidden="true"></div>
+
+<!-- ========================= I ========================= -->
+<section class="chapter" id="c1">
+  <span class="ghost par" data-par=".08" aria-hidden="true">I</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter I</p>
+    <h2 class="rv" data-words>Before implementation, trust</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 1</p>
+      <p class="qtext">Why are you interested in leading a district team?</p>
+    </div>
+
+    <p class="lede rv rv-d1">When I took ownership of Agra, the room was not hostile. It was tired.</p>
+
+    <p class="rv rv-d2">Our engagement with the previous District Magistrate had been limited. The CDO was wary, and understandably so, because the team had changed several times and each change asked the district to begin again. There was an obvious response available, and it was the fast one. Push implementation. Show movement. Let the results argue on my behalf.</p>
+
+    <p class="rv rv-d2">I did not take it. I spent the time on relationships first, which is the kind of work that produces nothing legible for a while.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>It would have been easy to focus on pushing implementation, but I felt that without trust, any progress would be difficult to sustain.</p>
+      <cite>On taking ownership of Agra</cite>
+    </blockquote>
+
+    <p class="rv">What came back was not a faster timeline. It was a change in who was doing the pushing. Our engagement with the BSA, the CDO and the DM became stronger, and district leadership increasingly began owning priorities and driving accountability themselves.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>The belief underneath the decision</dt><dd>Progress that rests on one team&rsquo;s effort leaves when that team leaves. This district had already lived through several team transitions.</dd></div>
+        <div><dt>What changed because of it</dt><dd>My measure of the work moved. Not what I could drive, but what the system would carry without me driving it.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Trust before implementation.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>Over the past few months, my role in Agra evolved beyond managing individual workstreams to taking greater ownership of district strategy, stakeholder engagement and implementation. As that happened, I realised that the part of the work I found most meaningful was not just driving execution, but bringing people together, building trust and creating the conditions for the system to take ownership. That made me realise I wanted to lead a district team.</p>
+        <p>One experience, in particular, shaped this aspiration. When I took ownership of Agra, our engagement with the previous DM was limited and the CDO was understandably wary because of multiple team transitions. It would have been easy to focus on pushing implementation, but I felt that without trust, any progress would be difficult to sustain. So I consciously invested time in strengthening relationships first. Over time, our engagement with the BSA, CDO and DM became stronger, and district leadership increasingly began owning priorities and driving accountability themselves. That experience showed me that the role of a District Lead is not to drive change alone, but to create the conditions for others to lead it.</p>
+        <p>That experience also helped me realise that leadership is not only about influencing systems but equally about enabling people to do their best work. I want to become the kind of leader who helps others grow, brings people together and creates an environment where teams can perform at their best. While I have learnt a great deal about building trust and navigating complex stakeholder relationships, I now want to develop the same capability in leading and developing people. I know I still have a lot to learn, but I feel ready to take on this responsibility with accountability, humility and purpose.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="2" aria-hidden="true"></div>
+
+<!-- ========================= II ========================= -->
+<section class="chapter" id="c2">
+  <span class="ghost par" data-par=".08" aria-hidden="true">II</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter II</p>
+    <h2 class="rv" data-words>The same feedback, twice</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 4</p>
+      <p class="qtext">Tell us about the toughest feedback you&rsquo;ve received.</p>
+    </div>
+
+    <p class="lede rv rv-d1">Two managers, at two different points in the same transition, told me the same thing.</p>
+    <p class="rv rv-d2">I needed to create more space for others to make decisions, even if they made mistakes along the way. It arrived while I was moving from individual contributor to anchor PM, which is exactly the transition in which that habit is hardest to see in yourself.</p>
+  </div>
+</section>
+
+<div class="pinned" id="pin">
+  <div class="stage">
+    <div class="wrap">
+      <p class="line" data-i="0">At first, I found that difficult to accept.</p>
+      <p class="line" data-i="1">Stepping in felt like <em>taking responsibility.</em></p>
+      <p class="line" data-i="2">I saw it as being dependable, <em>not controlling.</em></p>
+      <p class="line" data-i="3">Over time, I realised my intentions and my impact <em>were different.</em></p>
+    </div>
+    <div class="tick" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  </div>
+</div>
+
+<section class="chapter" style="padding-top:0">
+  <div class="wrap">
+    <p class="rv">The specifics are small and recognisable. Rewriting a draft instead of asking for another iteration. Taking over a difficult stakeholder conversation because it seemed the quickest way to the right outcome. Each one defensible on its own. Together, a pattern that removed the very experiences other people needed in order to build judgement.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>By solving problems for others, I was also taking away opportunities for them to build judgement and confidence.</p>
+      <cite>On the toughest feedback I have received</cite>
+    </blockquote>
+
+    <p class="rv">What I want to be honest about is that the instinct has not gone away.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>The assumption I had to challenge</dt><dd>That intention and impact are the same thing. Dependability and control can look identical from the inside.</dd></div>
+        <div><dt>What is still true</dt><dd>The instinct to step in still exists, especially when the stakes are high. What changed is that I recognise it much earlier and choose to coach instead.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Impact over intention.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>The most valuable feedback I have received was surprisingly consistent at two different points in my transition from an individual contributor to being the anchor PM. Two different managers told me the same thing: I needed to create more space for others to make decisions, even if they made mistakes along the way.</p>
+        <p>At first, I found that difficult to accept. If someone was struggling, stepping in felt like taking responsibility. I would rewrite a draft instead of asking for another iteration or take over a difficult stakeholder conversation because it seemed like the quickest way to get the right outcome. I saw it as being dependable, not controlling.</p>
+        <p>Over time, I realised my intentions and my impact were different. By solving problems for others, I was also taking away opportunities for them to build judgement and confidence.</p>
+        <p>That feedback changed how I lead. Instead of giving answers, I began asking more questions, encouraging colleagues to think through their approach before meetings and reflecting with them afterwards on what worked and what did not. This meant accepting that people would sometimes make mistakes, but those experiences were often the most valuable teachers.</p>
+        <p>The instinct to step in still exists, especially when the stakes are high. The difference is that I recognise it much earlier and choose to coach instead. Today, I measure my success less by the problems I solve myself and more by the confidence, judgement and ownership I help others build.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="3" aria-hidden="true"></div>
+
+<!-- ========================= III ========================= -->
+<section class="chapter" id="c3">
+  <span class="ghost par" data-par=".08" aria-hidden="true">III</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter III</p>
+    <h2 class="rv" data-words>From answers to questions</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 3</p>
+      <p class="qtext">Tell us about someone whose performance improved because of your support.</p>
+    </div>
+
+    <p class="lede rv rv-d1">The feedback in the previous chapter has a consequence, and it has a name.</p>
+
+    <p class="rv rv-d2">A colleague joined my team during a period of significant transition. Capable and committed, but without confidence in front of government stakeholders. Before meetings they would seek reassurance. Most communications came back to me for review. The fastest fix was to keep reviewing them.</p>
+
+    <p class="rv rv-d2">Instead: a conversation before each engagement about objectives and the challenges that might come up, and a conversation afterwards about what had gone well and what they could do differently. Nothing dramatic. Repeated.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>Over time, my role shifted from giving answers to asking questions that helped them make their own decisions.</p>
+      <cite>On supporting a colleague</cite>
+    </blockquote>
+
+    <p class="rv">The turning point was a DIET level training that they planned independently and supported in facilitating. The sessions were well received. But the detail I keep coming back to is a different one, and it is the whole point: they no longer looked to me for approval before taking decisions, and government stakeholders began engaging with them directly, because they trusted their judgement.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>How my measure moved</dt><dd>Earlier in my career, success was what I could personally deliver. Today it is how much I help others grow.</dd></div>
+        <div><dt>What I value most</dt><dd>Not successful review meetings or completed projects. Colleagues becoming more confident, taking ownership and growing into leaders themselves.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Questions before answers.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>One of the strongest beliefs that has shaped my leadership is that people are never just a means to delivering results. The most sustainable outcomes come from investing in people&rsquo;s growth. Looking back, the moments I value most are not successful review meetings or completed projects, but seeing colleagues become more confident, take ownership and grow into leaders themselves.</p>
+        <p>One experience captures this well. A colleague joined the team during a period of significant transition. They were capable and committed but lacked confidence in engaging with government stakeholders. Before meetings, they would seek reassurance, and most communications came back to me for review. Instead of stepping in to solve problems, I focused on creating opportunities for them to build confidence through experience. Before key engagements, we discussed objectives and possible challenges. Afterwards, we reflected on what had gone well and what they could do differently. Over time, my role shifted from giving answers to asking questions that helped them make their own decisions.</p>
+        <p>The turning point came when they independently planned and supported in facilitating a DIET level training. The sessions were well received, but what mattered more to me was that they no longer looked to me for approval before taking decisions. Government stakeholders began engaging with them directly because they trusted their judgement.</p>
+        <p>That experience changed how I define leadership. Earlier in my career, I measured success by what I could personally deliver. Today, I measure it by how much I help others grow. When people develop confidence and ownership, stronger teams and better results follow naturally.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="4" aria-hidden="true"></div>
+
+<!-- ========================= IV ========================= -->
+<section class="chapter" id="c4">
+  <span class="ghost par" data-par=".08" aria-hidden="true">IV</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter IV</p>
+    <h2 class="rv" data-words>Understanding before judgement</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 5</p>
+      <p class="qtext"><span class="qscen">Scenario 1</span>One of the PMs in your district has consistently been underperforming, and the BSA has raised concerns about their effectiveness. While the PM is technically competent, they are defensive when given feedback and have been resistant to changing their approach. How would you address this situation while balancing the PM&rsquo;s development, stakeholder expectations, and the team&rsquo;s overall performance?</p>
+    </div>
+
+    <p class="lede rv rv-d1">What I would not do first is decide.</p>
+
+    <p class="rv rv-d2">Three questions come before any action. What is the real problem. Why is it happening. And what outcome am I actually trying to achieve.</p>
+
+    <p class="rv rv-d2">That third question changes the shape of the problem. My goal is not simply to improve one person&rsquo;s performance. It is to help the PM grow, rebuild the BSA&rsquo;s confidence in the team, and ensure the district&rsquo;s work continues smoothly. Three outcomes, not one, and they constrain each other.</p>
+
+    <p class="rv">So: an honest conversation with the PM about where they feel confident and where they are struggling. A conversation with the BSA about the specific behaviours behind the concern. A look at the relevant stakeholder feedback. And before I draw any conclusion, a distinction that is easy to skip when a senior stakeholder is unhappy. Isolated incidents are not consistent patterns.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>Leadership is not about choosing between empathy and accountability. It is about balancing both.</p>
+      <cite>On a defensive, underperforming colleague</cite>
+    </blockquote>
+
+    <p class="rv">I do not end this softly. If, despite sustained coaching and support, I saw little improvement, I would have an honest conversation about whether the role was the right fit. The empathy is real, and it is not a substitute for the decision.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>Where this connects</dt><dd>It is the same instinct as Chapter III, applied under pressure. Understanding first is easy when things are going well. This is what it costs when a stakeholder is already unhappy.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Understanding before judgement.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>I believe performance conversations should begin with understanding, not judgement. Before deciding what to do, I would ask myself three questions: What is the real problem? Why is it happening? And what outcome am I trying to achieve? In this case, my goal would not simply be to improve one person&rsquo;s performance. It would be to help the PM grow, rebuild the BSA&rsquo;s confidence in the team and ensure the district&rsquo;s work continues smoothly.</p>
+        <p>My first step would be to understand the situation from different perspectives. I would have an honest conversation with the PM to understand where they feel confident and where they are struggling. I would also speak with the BSA to understand the specific behaviours that have raised concerns and review any relevant stakeholder feedback. Before drawing conclusions, I would want to distinguish isolated incidents from consistent patterns.</p>
+        <p>Once I understood the root cause, I would work with the PM on a focused development plan with clear expectations, regular coaching conversations and opportunities to apply feedback in day-to-day work. At the same time, I would reassure the BSA that we were actively addressing the issue while ensuring district priorities continued to move forward.</p>
+        <p>If, despite sustained coaching and support, I saw little improvement, I would have an honest conversation about whether the role was the right fit. For me, leadership is not about choosing between empathy and accountability. It is about balancing both so that people grow, stakeholders retain confidence and the system continues to deliver.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="5" aria-hidden="true"></div>
+
+<!-- ========================= V ========================= -->
+<section class="chapter" id="c5">
+  <span class="ghost par" data-par=".08" aria-hidden="true">V</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter V</p>
+    <h2 class="rv" data-words>Alignment is not agreement</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 6</p>
+      <p class="qtext"><span class="qscen">Scenario 2</span>Three PMs in your district have differing views on the priorities that should be pursued, and limited resources mean not all priorities can be addressed simultaneously. As the District Lead, how would you align the team, arrive at a shared set of priorities, and ensure effective execution?</p>
+    </div>
+
+    <p class="lede rv rv-d1">I do not see the disagreement as the problem.</p>
+
+    <p class="rv rv-d2">Healthy disagreement usually means people are invested in their work. The real challenge is when there isn&rsquo;t a shared way of deciding what comes first. My role is not to decide whose idea is best, but to create a process that leads to good decisions and collective ownership.</p>
+
+    <p class="rv rv-d2">So I would speak to each PM individually before bringing them together, and for a stated reason. People often advocate strongly because they have insights from the ground that others may not. I treat strength of feeling as information rather than noise.</p>
+
+    <p class="rv">Then the move that does the actual work. I would shift the discussion from defending priorities to agreeing the principles for choosing them. Which option will have the greatest impact on student learning. Which aligns most closely with the district&rsquo;s immediate goals. Where do we have the capacity to execute well.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>Agreeing on the criteria first helps move the conversation away from individual preferences and towards collective judgement.</p>
+      <cite>On aligning a team around priorities</cite>
+    </blockquote>
+
+    <p class="rv">And if that still does not settle it, I decide, and I explain the reasoning transparently. Not consensus at any cost. People are more willing to support a decision they disagree with when they understand how it was made and know their perspective was genuinely considered.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>What I mean by alignment</dt><dd>Not everyone agreeing with every decision. Everyone trusting the process, understanding the reasoning and remaining committed to a shared goal.</dd></div>
+        <div><dt>Why this is the same argument as Chapter I</dt><dd>Build the thing that survives me. In Agra it was trust. Here it is a shared method of deciding, which keeps working in the meetings I am not in.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Criteria before options.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>When teams disagree on priorities, I don&rsquo;t see that as a problem. Healthy disagreement usually means people are invested in their work. The real challenge is when there isn&rsquo;t a shared way of deciding what comes first. My role as a leader is not to decide whose idea is best, but to create a process that leads to good decisions and collective ownership.</p>
+        <p>I would begin by speaking to each PM individually to understand the thinking behind their recommendation. People often advocate strongly because they have insights from the ground that others may not, and I would want to understand those perspectives before drawing conclusions.</p>
+        <p>I would then bring the team together and shift the discussion from defending priorities to agreeing on the principles for choosing them. We would ask questions such as: Which option will have the greatest impact on student learning? Which aligns most closely with the district&rsquo;s immediate goals? Where do we have the capacity to execute well? Agreeing on the criteria first helps move the conversation away from individual preferences and towards collective judgement. If we still could not reach consensus, I would make the final decision while explaining the reasoning transparently. People are more willing to support a decision they disagree with when they understand how it was made and know their perspective was genuinely considered.</p>
+        <p>For me, alignment does not mean everyone agrees with every decision. It means everyone trusts the process, understands the reasoning and remains committed to a shared goal. That is what enables teams to execute consistently, even when difficult trade-offs are required.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="6" aria-hidden="true"></div>
+
+<!-- ========================= VI ========================= -->
+<section class="chapter" id="c6">
+  <span class="ghost par" data-par=".08" aria-hidden="true">VI</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter VI</p>
+    <h2 class="rv" data-words>The question in the review room</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 7</p>
+      <p class="qtext"><span class="qscen">Scenario 3</span>During a district review meeting, the District Magistrate questions why student learning outcomes have shown limited improvement despite two years of CSF support in the district. How would you respond to the concern, while maintaining credibility, reinforcing stakeholder confidence, and outlining the way forward?</p>
+    </div>
+
+    <p class="lede rv rv-d1">This is the only scenario I have already lived.</p>
+
+    <p class="rv rv-d2">I have faced a similar conversation with district leadership, where difficult questions were raised about the pace of improvement despite sustained implementation efforts. What it taught me is a claim about senior stakeholders that is worth pausing on. They are rarely looking for perfect answers. They are looking for honesty, thoughtful judgement and confidence that the team is learning and adapting.</p>
+
+    <p class="rv rv-d2">So I would acknowledge the concern directly. Learning outcomes are the ultimate measure of our work, and if progress has not met expectations, I would rather recognise that openly than become defensive.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>Credibility is built through honest assessment rather than a justification.</p>
+      <cite>On being questioned by a District Magistrate</cite>
+    </blockquote>
+
+    <p class="rv">What follows is deliberately not a list of activities completed. It is what has worked, where our assumptions have not held true, and how those lessons are shaping our next decisions. Large scale system change is rarely held back by a single issue, and pretending otherwise is its own kind of evasion.</p>
+
+    <p class="rv">Then a small number of priorities, why they matter most, and how we will review progress together. Because stakeholder confidence comes less from promises and more from consistently following through on commitments.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>What I mean by accountability</dt><dd>Not proving everything went according to plan. Showing that we are continuously learning and improving.</dd></div>
+        <div><dt>The posture</dt><dd>Humility with conviction. Acknowledge what needs to improve, stand behind the work that has been done, provide a clear path forward. All three, in that order.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Honesty before reassurance.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>I have faced a similar conversation with district leadership, where difficult questions were raised about the pace of improvement despite sustained implementation efforts. That experience taught me that senior stakeholders are rarely looking for perfect answers. They are looking for honesty, thoughtful judgement and confidence that the team is learning and adapting.</p>
+        <p>I would begin by acknowledging the concern directly. Learning outcomes are the ultimate measure of our work, and if progress has not met expectations, it is important to recognise that openly rather than become defensive. In my experience, credibility is built through honest assessment rather than a justification.</p>
+        <p>I would then focus on what we have learnt. Large-scale system change is rarely held back by a single issue. Instead of listing activities completed, I would share what has worked, where our assumptions have not held true and how those lessons are shaping our next decisions. For me, accountability is not about proving everything went according to plan. It is about showing that we are continuously learning and improving.</p>
+        <p>Finally, I would outline a clear way forward. I would agree on a small number of priorities, explain why they matter most and define how we will review progress together. I have found that stakeholder confidence comes less from promises and more from consistently following through on commitments.</p>
+        <p>Moments like these test a leader&rsquo;s credibility. I believe the right response is to balance humility with conviction: acknowledge what needs to improve, stand behind the work that has been done and provide a clear path forward.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="7" aria-hidden="true"></div>
+
+<!-- ========================= VII ========================= -->
+<section class="chapter" id="c7">
+  <span class="ghost par" data-par=".08" aria-hidden="true">VII</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter VII</p>
+    <h2 class="rv" data-words>What a team can endure</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 8</p>
+      <p class="qtext"><span class="qscen">Scenario 4</span>One of your highest-performing PMs has consistently delivered strong results but is showing clear signs of burnout. How would you support the individual, sustain their performance, and ensure the team&rsquo;s overall effectiveness while balancing organisational priorities?</p>
+    </div>
+
+    <p class="lede rv rv-d1">I put the diagnosis on the system rather than the person.</p>
+
+    <p class="rv rv-d2">When I notice signs of burnout, I read it as a signal that something in the way we are working needs attention, not that the individual simply needs to work harder. High performance and wellbeing are not competing priorities.</p>
+
+    <p class="rv rv-d2">Then there is a sentence in my answer that quietly closes a loop I opened in Chapter II.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>High performers often accumulate invisible responsibilities simply because they are dependable.</p>
+      <cite>On a colleague showing signs of burnout</cite>
+    </blockquote>
+
+    <p class="rv">That is the same instinct I was given feedback about, seen from the other side of the table. The person who steps in because it is quickest becomes the person everyone relies on, and the load arrives without anyone deciding to give it. So rather than assuming I know the cause, I would want to understand what has changed. The workload, the emotional demands of the role, or the fact that they have gradually become the person everyone relies on.</p>
+
+    <p class="rv">My response would be structural. I would gradually redistribute responsibilities while developing others to take them on, which supports the individual and reduces the team&rsquo;s dependence on one person at the same time. And I would say it out loud, because it could easily be misread. This is not a sign of reduced trust. It is an investment in both their long term success and the team&rsquo;s resilience.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>My measure, stated plainly</dt><dd>Leadership is not measured by how much a team can endure. It is measured by whether people leave the team stronger than when they joined it.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>People before performance.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>One of the lessons that has stayed with me is that high performance and wellbeing are not competing priorities. The best teams are those where people feel supported enough to sustain their performance over time. When I notice signs of burnout, I see it as a signal that something in the way we are working needs attention, not that the individual simply needs to work harder.</p>
+        <p>My first step would be to have an honest conversation. Rather than assuming I know the cause, I would want to understand what has changed. Is it the workload, the emotional demands of the role, or the fact that they have gradually become the person everyone relies on? High performers often accumulate invisible responsibilities simply because they are dependable.</p>
+        <p>Once I understood the issue, I would make a few meaningful changes. If they had become the default person for critical work or stakeholder engagement, I would gradually redistribute responsibilities while developing others to take them on. That would support the individual while also reducing the team&rsquo;s dependence on one person. I would make it clear that this was not a sign of reduced trust, but an investment in both their long-term success and the team&rsquo;s resilience.</p>
+        <p>For me, leadership is not measured by how much a team can endure. It is measured by whether people leave the team stronger than when they joined it. When individuals grow and the team becomes more resilient, performance follows naturally.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider" data-lines="8" aria-hidden="true"></div>
+
+<!-- ========================= VIII ========================= -->
+<section class="chapter" id="c8">
+  <span class="ghost par" data-par=".08" aria-hidden="true">VIII</span>
+  <div class="wrap">
+    <p class="eyebrow rv">Chapter VIII</p>
+    <h2 class="rv" data-words>The first hundred days</h2>
+
+    <div class="qblock rv rv-d1">
+      <p class="qlabel">Question 2</p>
+      <p class="qtext">What challenges do you think you will encounter in the first 100 days in the district?</p>
+    </div>
+
+    <p class="lede rv rv-d1">My transition is unusual, and I would rather say so than perform a fresh start.</p>
+
+    <p class="rv rv-d2">I have already built strong relationships with the district administration and gradually taken on greater ownership of implementation. So my first hundred days would be less about understanding the system and more about strengthening how the team operates within it. The unglamorous half of the job, named first.</p>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>Phase one &middot; Resetting ways of working</dt><dd>Clarity around ownership, expectations and decision-making. Consistent rhythms for planning, reviews and feedback. Clear norms around accountability, open communication and collective ownership, so that these become part of how we operate every day.</dd></div>
+        <div><dt>Phase two &middot; Execution</dt><dd>As assessment cycles and district reviews gather pace, keeping our efforts anchored to student learning outcomes and the NIPUN priorities for the district. Deliberate trade-offs, protected time for high-impact work, and not losing focus because every new request feels urgent.</dd></div>
+      </dl>
+    </div>
+
+    <p class="rv">Underneath both phases is the shift I would be most mindful of, and it is the personal one. Moving from being a peer to becoming a manager. Setting clear expectations while preserving the trust we have built together.</p>
+
+    <blockquote class="pull rv">
+      <p data-words>Leadership is not about creating distance. It is about creating clarity.</p>
+      <cite>On becoming the manager of former peers</cite>
+    </blockquote>
+
+    <div class="reflect rv">
+      <dl>
+        <div><dt>My hundred day test</dt><dd>Not a list of things completed. A team that operates through shared ownership rather than individual effort, and delivers consistently even when I am not in the room.</dd></div>
+        <div><dt>Where the argument closes</dt><dd>It is the same test I applied to the district in Chapter I, now turned on my own team.</dd></div>
+      </dl>
+    </div>
+
+    <div class="belief rv"><span>The thread</span><strong>Clarity, not distance.</strong></div>
+
+    <details class="source">
+      <summary>My response as submitted</summary>
+      <div class="verbatim">
+        <p>My transition into the District Lead role would be different from a typical leadership transition. Over the past several months, I have already built strong relationships with the district administration and gradually taken on greater ownership of implementation. My focus in the first 100 days would therefore be less about understanding the system and more about strengthening how the team operates within it.</p>
+        <p>The first phase would focus on resetting ways of working. As a team, we already have strong working relationships. My priority would be to create clarity around ownership, expectations and decision-making, while establishing consistent rhythms for planning, reviews and feedback. I would consciously invest in strengthening our team culture by setting clear norms around accountability, open communication and collective ownership, so that these become part of how we operate every day.</p>
+        <p>The second phase would focus on execution. As assessment cycles and district reviews gather pace, I would work with the team to keep our efforts anchored to student learning outcomes and the NIPUN priorities for the district. This would require making deliberate trade-offs, protecting time for high-impact work and ensuring we do not lose focus because every new request feels urgent.</p>
+        <p>By the end of the first 100 days, I would want the team to operate through shared ownership rather than individual effort. Within the team, I would also be mindful of the shift from being a peer to becoming a manager. I would set clear expectations while preserving the trust we have built together. For me, leadership is not about creating distance. It is about creating clarity, helping others succeed and building a team that can deliver consistently, even when I am not in the room.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ========================= CONVERGENCE ========================= -->
+<section class="converge" id="converge" aria-hidden="true">
+  <div class="wrap" style="max-width:52rem">
+    <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid meet" class="flow" id="bigflow"></svg>
+    <p>Eight answers, one direction</p>
+  </div>
+</section>
+
+<!-- ========================= THREAD ========================= -->
+<section class="thread" id="thread">
+  <div class="wrap">
+    <p class="eyebrow rv">The thread</p>
+    <h2 class="rv" data-words>Eight answers. One instruction, repeated.</h2>
+    <ol>
+      <li>Trust before implementation.</li>
+      <li>Impact over intention.</li>
+      <li>Questions before answers.</li>
+      <li>Understanding before judgement.</li>
+      <li>Criteria before options.</li>
+      <li>Honesty before reassurance.</li>
+      <li>People before performance.</li>
+      <li>Clarity, not distance.</li>
+    </ol>
+    <p class="after rv">I did not write these as a philosophy. They were answers to unrelated questions, months of work apart, about a wary CDO, a colleague who lacked confidence, a room that could not agree and a review meeting that went badly. They point the same way.</p>
+  </div>
+</section>
+
+<!-- ========================= CODA ========================= -->
+<section class="coda" id="coda">
+  <div class="wrap">
+    <p class="eyebrow rv">Not a conclusion</p>
+    <h2 class="rv rv-d1" data-words>Still learning.</h2>
+
+    <p class="lede rv rv-d2" style="margin-top:1.4rem">&ldquo;I know I still have a lot to learn, but I feel ready to take on this responsibility with accountability, humility and purpose.&rdquo;</p>
+
+    <p class="rv rv-d2">That sentence sits at the end of my first answer, before any of the reflection that follows it. It is the only claim I make about myself rather than about the work, and it is a modest one.</p>
+
+    <p class="rv rv-d2">Everything else is measured somewhere else. Whether the district keeps driving accountability when the team changes again. Whether a colleague walks into a meeting without checking with me first. Whether three people who disagree can still decide. Whether the team delivers in the room I am not in.</p>
+
+    <p class="last rv">These are not achievements I can list. They are measures that can only be taken later, by other people. Which is the point of the way I have chosen to work.</p>
+
+    <p class="colophon">
+      Anna K Jacob &middot; District Lead application &middot; Agra &middot; Central Square Foundation<br>
+      Every quotation and every expanded response on this page is reproduced exactly as submitted. Nothing has been added to the record. The chapters are a reading of it.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js" onerror="window.__noLenis=1"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  /* ---------- smooth scrolling (progressive enhancement) ---------- */
+  var lenis = null;
+  if(!reduce && !window.__noLenis && typeof window.Lenis === "function"){
+    try{
+      lenis = new window.Lenis({ duration:1.15, smoothWheel:true, wheelMultiplier:.9 });
+      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })();
+    }catch(e){ lenis = null; }
+  }
+  if(!lenis) document.documentElement.style.scrollBehavior = reduce ? "auto" : "smooth";
+
+  /* ---------- split headings and pull quotes into words ---------- */
+  if(!reduce){
+    document.querySelectorAll("[data-words]").forEach(function(el){
+      var words = el.textContent.trim().split(/\s+/);
+      el.textContent = "";
+      words.forEach(function(w,i){
+        var s = document.createElement("span");
+        s.className = "w";
+        s.textContent = w;
+        s.style.transitionDelay = (i*0.035).toFixed(3)+"s";
+        el.appendChild(s);
+        el.appendChild(document.createTextNode(" "));
+      });
+    });
+  }
+
+  /* ---------- converging dividers ---------- */
+  function buildFlow(host, n, W, H, dense){
+    var svg = document.createElementNS(SVGNS,"svg");
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    svg.setAttribute("preserveAspectRatio", dense ? "xMidYMid meet" : "none");
+    svg.setAttribute("aria-hidden","true");
+    svg.setAttribute("class","flow");
+
+    var trunk = document.createElementNS(SVGNS,"path");
+    trunk.setAttribute("class","trunk");
+    trunk.setAttribute("d","M0 "+H+" H "+W);
+    svg.appendChild(trunk);
+
+    var gap = (H - 8) / (n + 1);
+    for(var i=0;i<n;i++){
+      var y = H - gap*(i+1);
+      var startX = 30 + i*(dense ? 26 : 44);
+      var endX = W - 80 - i*(dense ? 22 : 38);
+      var p = document.createElementNS(SVGNS,"path");
+      p.setAttribute("d","M"+startX+" "+y+" H "+(endX-150)+" C "+(endX-60)+" "+y+", "+(endX-70)+" "+H+", "+endX+" "+H);
+      svg.appendChild(p);
+      if(dense){
+        var c = document.createElementNS(SVGNS,"circle");
+        c.setAttribute("cx",startX); c.setAttribute("cy",y); c.setAttribute("r","3.2");
+        svg.appendChild(c);
+      }
+    }
+    host.appendChild(svg);
+    svg.querySelectorAll("path").forEach(function(p){
+      var len = 0;
+      try{ len = p.getTotalLength(); }catch(e){ len = W; }
+      if(!len || !isFinite(len)) len = W;
+      p.style.setProperty("--len", len);
+    });
+    return svg;
+  }
+
+  document.querySelectorAll(".divider").forEach(function(d){
+    buildFlow(d, Math.max(1, parseInt(d.getAttribute("data-lines")||"1",10)), 900, 12 + 11*Math.max(1,parseInt(d.getAttribute("data-lines")||"1",10)), false);
+  });
+
+  /* the large convergence diagram: eight tributaries, one trunk */
+  var big = document.getElementById("bigflow");
+  if(big){
+    var holder = big.parentNode;
+    holder.removeChild(big);
+    buildFlow(holder, 8, 1000, 210, true).setAttribute("id","bigflow");
+    holder.insertBefore(holder.lastElementChild, holder.firstElementChild);
+  }
+
+  /* ---------- reveal on enter ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { rootMargin:"0px 0px -10% 0px", threshold:.1 }) : null;
+
+  var targets = document.querySelectorAll(".rv, .flow, .thread li, .belief");
+  if(io) targets.forEach(function(el){ io.observe(el); });
+  else targets.forEach(function(el){ el.classList.add("is-in"); });
+
+  document.querySelectorAll(".thread li").forEach(function(li,i){ li.style.transitionDelay = (i*0.09)+"s"; });
+
+  /* ---------- scroll-driven furniture ---------- */
+  var bar = document.querySelector(".progress > i");
+  var spine = document.querySelector(".spine > i");
+  var topbar = document.querySelector(".topbar");
+  var tbNum = document.querySelector(".tb-num");
+  var tbName = document.querySelector(".tb-name");
+  var tbCount = document.querySelector(".tb-count");
+
+  var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter[id]"));
+  var chapterMeta = chapters.map(function(s){
+    var num = s.querySelector(".eyebrow") ? s.querySelector(".eyebrow").textContent.replace("Chapter ","") : "";
+    var name = s.querySelector("h2") ? s.querySelector("h2").textContent.trim() : "";
+    return { el:s, num:num, name:name };
+  });
+
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll(".rail a"));
+  var railTargets = railLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var pars = Array.prototype.slice.call(document.querySelectorAll(".par"));
+
+  var pin = document.getElementById("pin");
+  var lines = pin ? pin.querySelectorAll(".line") : [];
+  var ticks = pin ? pin.querySelectorAll(".tick b") : [];
+
+  var ticking = false;
+  function frame(){
+    var h = document.documentElement;
+    var y = window.scrollY || h.scrollTop;
+    var max = (h.scrollHeight - h.clientHeight) || 1;
+    var p = Math.min(1, Math.max(0, y/max));
+
+    if(bar) bar.style.width = (p*100).toFixed(2)+"%";
+    if(spine) spine.style.height = (p*100).toFixed(2)+"%";
+
+    /* top bar */
+    if(topbar){
+      topbar.classList.toggle("on", y > window.innerHeight*0.75);
+      var cur = -1, best = -Infinity, mark = window.innerHeight*0.35;
+      chapterMeta.forEach(function(c,i){
+        var t = c.el.getBoundingClientRect().top;
+        if(t <= mark && t > best){ best = t; cur = i; }
+      });
+      if(cur >= 0 && tbName){
+        tbNum.textContent = chapterMeta[cur].num;
+        tbName.textContent = chapterMeta[cur].name;
+        tbCount.textContent = ("0"+(cur+1)).slice(-2)+" / 08";
+      }
+    }
+
+    /* parallax on the ghost numerals */
+    if(!reduce){
+      var vh = window.innerHeight;
+      pars.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        var off = (r.top + r.height/2 - vh/2);
+        el.style.transform = "translateX(-50%) translateY("+(off * parseFloat(el.dataset.par||".08") * -1).toFixed(1)+"px)";
+      });
+    }
+
+    /* pinned moment */
+    if(pin && !reduce && lines.length){
+      var r2 = pin.getBoundingClientRect();
+      var total = r2.height - window.innerHeight;
+      if(total > 0){
+        var prog = Math.min(1, Math.max(0, (-r2.top)/total));
+        var idx = Math.min(lines.length-1, Math.floor(prog*lines.length*0.999));
+        for(var i=0;i<lines.length;i++){
+          lines[i].classList.toggle("is-on", i === idx);
+          if(ticks[i]) ticks[i].classList.toggle("on", i <= idx);
+        }
+      }
+    }
+
+    /* chapter rail */
+    var bi = -1, bt = -Infinity, m2 = window.innerHeight*0.4;
+    railTargets.forEach(function(t,i){
+      if(!t) return;
+      var top = t.getBoundingClientRect().top;
+      if(top <= m2 && top > bt){ bt = top; bi = i; }
+    });
+    railLinks.forEach(function(a,i){ a.classList.toggle("is-current", i === bi); });
+
+    ticking = false;
+  }
+  function request(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", request, { passive:true });
+  window.addEventListener("resize", request);
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var t = document.querySelector(a.getAttribute("href"));
+      if(t && lenis){ e.preventDefault(); lenis.scrollTo(t, { offset:-56 }); }
+    });
+  });
+  document.querySelectorAll("details.source").forEach(function(d){ d.addEventListener("toggle", request); });
+
+  frame();
+})();
+</script>
+</body>
+</html>
